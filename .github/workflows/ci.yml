@@ -1,0 +1,38 @@
+name: Continuous integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Check repository for sensitive files
+        run: node scripts/check-push.mjs
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run API and React tests
+        run: npm run test:all
+
+      - name: Build React application
+        run: npm run build

@@ -1,0 +1,43 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+client_secret*.json
+client-secret*.json
+credentials*.json
+service-account*.json
+service_account*.json
+secrets/
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Personal tracker data and database backups
+data/
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Local diagnostics and archives
+logs/
+*.log
+*.zip
+*.bak
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
